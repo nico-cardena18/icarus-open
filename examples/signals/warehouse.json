@@ -1,0 +1,35 @@
+[
+  {
+    "id": "new-site",
+    "any": [
+      "new facility",
+      "new warehouse",
+      "new distribution center"
+    ],
+    "weight": 3,
+    "why": "They are opening a site and buying for it."
+  },
+  {
+    "id": "paper",
+    "any": [
+      "paper-based",
+      "paper processes",
+      "manual inventory counts"
+    ],
+    "weight": 2,
+    "why": "They wrote down work that is still on paper."
+  },
+  {
+    "id": "new-ops-leader",
+    "any": [
+      "Director of Operations",
+      "Plant Manager",
+      "Warehouse Manager"
+    ],
+    "none": [
+      "assistant"
+    ],
+    "weight": 2,
+    "why": "A new leader is about to look at how things run."
+  }
+]

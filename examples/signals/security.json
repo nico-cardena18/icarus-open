@@ -1,0 +1,32 @@
+[
+  {
+    "id": "audit",
+    "any": [
+      "SOC 2",
+      "ISO 27001",
+      "HITRUST",
+      "CMMC"
+    ],
+    "weight": 3,
+    "why": "They name a security standard they have to meet."
+  },
+  {
+    "id": "first-security-hire",
+    "any": [
+      "first security hire",
+      "founding security engineer",
+      "build our security program"
+    ],
+    "weight": 3,
+    "why": "Nobody owns security there yet."
+  },
+  {
+    "id": "questionnaires",
+    "any": [
+      "security questionnaires",
+      "vendor risk"
+    ],
+    "weight": 2,
+    "why": "Their customers are asking security questions."
+  }
+]

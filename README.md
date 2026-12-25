@@ -12,26 +12,42 @@ Most sales AI writes in one voice and sends for you. ICARUS does the opposite. I
 
 No account, no server, no AI key and nothing to install. Your data stays in a folder on your computer.
 
-## Try it in two minutes
+## See it work in one command
 
-You need Node 20 or newer.
+You need Node 20 or newer. There is nothing else to install.
 
 ```bash
-git clone <this repo> && cd icarus-open
-node bin/icarus.mjs init               # makes ./my-outbound with a made-up example
-node bin/icarus.mjs signals --offline  # ranks the example companies and shows why
-node bin/icarus.mjs voice              # shows how the example person writes
-node bin/icarus.mjs prompt "Harbor IT (made up)"   # a writing prompt for any AI you use
+git clone https://github.com/nico-cardena18/icarus-open && cd icarus-open
+node bin/icarus.mjs demo
 ```
 
-Then make it yours. In `my-outbound`:
+`demo` runs the whole loop on made-up companies. Nothing is sent and nothing leaves your computer.
+
+## Grade a message you already sent
+
+```
+$ node bin/icarus.mjs grade "Hi Ana, who handles documentation at Harbor?"
+
+45/100  Not yet. Start with the first one below.
+fix  It asks without saying why you want to know. Give the reason in one line.
+```
+
+The grade is a set of fixed rules, with no AI. It judges the message. It can't predict replies.
+
+## Set it up for your job
+
+```bash
+node bin/icarus.mjs init --industry security   # or software-sales, finance-tools, recruiting, warehouse
+```
+
+Then fill in `my-outbound`:
 
 1. `samples.txt`: messages you really sent, with `---` between them. Ten is plenty.
 2. `profile.json`: what you sell and who buys it.
 3. `signals.json`: the words that mean "call them now".
 4. `companies.json`: companies to watch, with their Ashby, Greenhouse or Lever job board.
 
-Run `node bin/icarus.mjs signals` to read the real boards.
+Run `node bin/icarus.mjs signals` to read the real boards, and `node bin/icarus.mjs today` each morning to see what needs you.
 
 ## The loop
 
@@ -50,13 +66,24 @@ node bin/icarus.mjs find --icp examples/icp.json --days 14 --limit 10
 
 ## Use it with Claude or another agent
 
-Copy `skill/icarus` into your skills folder, then ask: "Use ICARUS to find ten companies worth calling and draft in my voice."
+In Claude Code:
+
+```
+/plugin marketplace add nico-cardena18/icarus-open
+/plugin install icarus@icarus-open
+```
+
+Or copy `skills/icarus` into your skills folder. Then ask: "Use ICARUS to find ten companies worth calling and draft in my voice."
 
 ## What it won't do
 
 - Send messages, log in to LinkedIn, or scrape it.
 - Guess an email address, a company size or a title.
 - Create mailboxes, or send fake "warm-up" email. See [docs/SENDING.md](docs/SENDING.md) for how to start a mailbox properly.
+
+## Should you use something else?
+
+Maybe. [docs/COMPARE.md](docs/COMPARE.md) says when another open project is the better pick.
 
 ## Help wanted
 

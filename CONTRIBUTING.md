@@ -6,9 +6,9 @@ You don't have to be a developer. Salespeople are the experts here.
 
 | What | Where | Code? |
 |---|---|---|
-| Signals for your industry | copy `examples/it-docs` to `examples/<industry>` | No |
+| Signals for your industry | copy a file in `examples/signals` | No |
 | Stock phrases nobody says out loud | `STOCK` in `src/voice.mjs` | One line |
-| A Spanish version of the stock phrases | `src/voice.mjs` | A little |
+| Spanish stock phrases and grading rules | `src/voice.mjs`, `src/grade.mjs` | A little |
 | Another public job board | `src/sources/boards.mjs` | Yes |
 | Export approved messages to a CRM | new file in `src/` | Yes |
 

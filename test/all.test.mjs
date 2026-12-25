@@ -69,3 +69,26 @@ test('the command line works end to end', () => {
   assert.match(run('check', 'd.txt'), /Sounds like you/); run('add', 'ana@harbor.test', 'd.txt', 'uses-rival'); run('approve', '1', 'd.txt'); assert.match(run('ready'), /ana@harbor/); run('sent', '1'); run('reply', '1'); assert.match(run('learn'), /1 of 1 replied/);
   run('stop', 'harbor.test'); assert.equal(spawnSync('node', [bin, 'add', 'bo@harbor.test', 'd.txt'], { cwd }).status, 1);
 });
+
+test('grade: a bare question from a stranger scores low, a reason and a detail score high', async () => {
+  const { grade } = await import('../src/grade.mjs');
+  const bad = grade('Hi Stacy, who handles insurance there?'), good = grade("Hey Stacy, your clinic manager post says you're opening two more sites in March. I insure three clinics that did that. Are you the one who picks the policy?");
+  assert.ok(bad.score < 60, String(bad.score)); assert.ok(good.score >= 85, JSON.stringify(good)); assert.match(bad.fixes[0], /noticed|about them|why/);
+  assert.ok(grade('Hey Stacy, who handles insurance at Sideline Surgeons?').score <= 45, 'naming the company is not a reason');
+  assert.ok(grade('Hi [name], I hope this finds you well. We help companies like yours grow. Can we hop on a call for 15 minutes?').score < 40);
+  assert.deepEqual(grade('Hi Bo, one two three four?'), grade('Hi Bo, one two three four?')); assert.throws(() => grade('hi'));
+  assert.ok(grade('word '.repeat(200) + 'ok?').checks.find(c => c.id === 'length').points === 0);
+});
+test('today: finds follow-ups, skips people who answered, asked to stop or already have a newer message', async () => {
+  const { today } = await import('../src/today.mjs'), now = Date.parse('2027-01-10'), at = '2027-01-05', m = (id, to, x = {}) => ({ id, to, at, reply: false, meeting: false, ...x });
+  const t = today({ queue: [{ id: '1', to: 'a@a.test', state: 'draft' }, { id: '2', to: 'b@b.test', state: 'approved' }, { id: '9', to: 'n@n.test', state: 'draft' }], log: [m('3', 'c@c.test'), m('4', 'd@d.test', { reply: true }), m('5', 'e@stop.test'), m('6', 'f@f.test', { at: '2027-01-09' }), m('7', 'n@n.test')], suppressed: { 'stop.test': 'asked' } }, { now });
+  assert.deepEqual([t.read.map(x => x.id), t.send.map(x => x.id), t.follow.map(x => x.id), t.book.map(x => x.id)], [['1', '9'], ['2'], ['3'], ['4']]);
+});
+test('every industry starter is valid, and init can use one', () => {
+  const root = new URL('../examples/signals/', import.meta.url).pathname, packs = fs.readdirSync(root).filter(f => f.endsWith('.json')); assert.ok(packs.length >= 5);
+  for (const p of packs) validateRules(JSON.parse(fs.readFileSync(root + p, 'utf8')));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'icarus-ind-')), bin = new URL('../bin/icarus.mjs', import.meta.url).pathname;
+  assert.equal(spawnSync('node', [bin, 'init', '--industry', 'nope'], { cwd }).status, 1); assert.equal(fs.existsSync(path.join(cwd, 'my-outbound')), false);
+  execFileSync('node', [bin, 'init', '--industry', 'security'], { cwd }); assert.match(fs.readFileSync(path.join(cwd, 'my-outbound/signals.json'), 'utf8'), /SOC 2/);
+  assert.match(execFileSync('node', [bin, 'demo'], { cwd, encoding: 'utf8' }), /ana@harbor.test/);
+});

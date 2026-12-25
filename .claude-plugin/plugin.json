@@ -1,0 +1,18 @@
+{
+  "name": "icarus",
+  "description": "Find companies with a real reason to talk, draft in your own voice, and learn what gets replies. You send every message.",
+  "version": "0.3.0",
+  "author": {
+    "name": "Nico Cardena",
+    "url": "https://github.com/nico-cardena18"
+  },
+  "repository": "https://github.com/nico-cardena18/icarus-open",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "cold-email",
+    "prospecting",
+    "outbound",
+    "sdr"
+  ]
+}

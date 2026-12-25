@@ -1,15 +1,20 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main as companies } from '../src/cli.mjs';
-import { learnVoice, checkDraft, draftPrompt, validateRules, findHits, rank, compare, tuneWeights, Store, ramp, health, readBoards } from '../src/index.mjs';
+import { learnVoice, checkDraft, draftPrompt, validateRules, findHits, rank, compare, tuneWeights, Store, ramp, health, readBoards, grade, today } from '../src/index.mjs';
 const [cmd, ...a] = process.argv.slice(2), dir = process.env.ICARUS_DIR ?? 'my-outbound', J = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 const pct = n => `${(n * 100).toFixed(1)}%`, s = () => new Store(path.join(dir, 'data'));
 const samples = () => fs.readFileSync(path.join(dir, 'samples.txt'), 'utf8').split(/^---$/m).map(x => x.trim()).filter(Boolean);
 const HELP = `icarus: outbound in your own voice
 
-  init                 copy a starter folder to ./${dir}
+  grade "<message>"    grade a first message out of 100 (or: grade <file>)
+  demo                 watch the whole loop on made-up companies
+  today                what needs you now
+
+  init [--industry x]  copy a starter folder to ./${dir}
   voice                show how you write, from samples.txt
   signals [--offline]  read public job boards and rank who to contact
   find --icp <file>    US companies that just raised money (SEC filings)
@@ -27,8 +32,29 @@ const HELP = `icarus: outbound in your own voice
 
 Nothing here sends a message. You do.`;
 const leads = () => { const st = s(), rules = validateRules(J('signals.json')); return rank(findHits(st.read('posts.json', []), rules), rules, { weights: tuneWeights(st.read('log.json', []), rules) }); };
+const arg = f => { const i = a.indexOf(f); return i < 0 ? null : a[i + 1]; };
 const cmds = {
-  init() { if (fs.existsSync(dir)) throw new Error(`./${dir} already exists.`); fs.cpSync(fileURLToPath(new URL('../examples/it-docs', import.meta.url)), dir, { recursive: true }); fs.writeFileSync(path.join(dir, '.gitignore'), '*\n'); console.log(`Made ./${dir}. Next: put real messages in samples.txt, then edit profile.json, companies.json and signals.json.`); },
+  grade() {
+    const li = a.includes('--linkedin'), raw = a.filter(x => x !== '--linkedin').join(' '), g = grade(raw && fs.existsSync(raw) ? fs.readFileSync(raw, 'utf8') : raw || fs.readFileSync(0, 'utf8'), { channel: li ? 'linkedin' : 'email' });
+    console.log(`\n${g.score}/100  ${g.verdict}\n`); for (const c of [...g.checks].sort((x, y) => (y.max - y.points) - (x.max - x.points))) console.log(`${c.points >= c.max && c.points >= 0 ? 'ok ' : 'fix'}  ${c.note}`);
+    console.log('\nFixed rules, no AI. It grades the message, it does not predict replies.'); process.exitCode = g.score >= 60 ? 0 : 1;
+  },
+  today() {
+    const st = s(), t = today({ queue: st.read('queue.json', []), log: st.read('log.json', []), suppressed: st.read('suppressed.json', {}) }), say = (h, l, f) => l.length && console.log(`\n${h}\n${l.map(x => '  #' + x.id + ' ' + f(x)).join('\n')}`);
+    say('Answered. Get a time on the calendar:', t.book, x => x.to); say('Approved. Send these:', t.send, x => x.to); say('Read and approve:', t.read, x => x.to); say('No reply yet. Follow up once or let it go:', t.follow, x => `${x.to}, ${x.days} days`);
+    if (!Object.values(t).some(l => l.length)) console.log('Nothing waiting. Run "signals" to find who to write next.');
+  },
+  async demo() {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'icarus-demo-')), here = fileURLToPath(import.meta.url), { execFileSync } = await import('node:child_process');
+    const run = (say, ...c) => { console.log(`\n\x1b[1m${say}\x1b[0m\n$ icarus ${c.map(x => /\s/.test(x) ? JSON.stringify(x) : x).join(' ')}`); try { process.stdout.write(execFileSync(process.execPath, [here, ...c], { cwd: tmp, encoding: 'utf8' })); } catch (e) { process.stdout.write(e.stdout ?? ''); } };
+    console.log('Every company here is made up. Nothing is sent and nothing leaves your computer.');
+    run('1. A bad message, graded', 'grade', 'Hi Ana, who handles documentation at Harbor?');
+    run('2. Start a folder', 'init'); run('3. Who has a reason to talk, with proof', 'signals', '--offline');
+    fs.writeFileSync(path.join(tmp, 'ana.txt'), "Hi Ana, your director post says you're on OldDocs and moving off tribal knowledge. We do that switch for IT shops. Who owns the docs until the new director starts?");
+    run('4. The same message with a reason in it', 'grade', 'ana.txt'); run('5. Does it sound like you?', 'check', 'ana.txt'); run('6. Save it', 'add', 'ana@harbor.test', 'ana.txt', 'uses-rival'); run('7. You approve the exact words', 'approve', '1', 'ana.txt'); run('8. What needs you', 'today');
+    fs.rmSync(tmp, { recursive: true, force: true }); console.log('\nNow with your own words: icarus init');
+  },
+  init() { if (fs.existsSync(dir)) throw new Error(`./${dir} already exists.`); fs.cpSync(fileURLToPath(new URL('../examples/it-docs', import.meta.url)), dir, { recursive: true }); const pack = arg('--industry'); if (pack) { const root = fileURLToPath(new URL('../examples/signals/', import.meta.url)), names = fs.readdirSync(root).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)); if (!names.includes(pack)) { fs.rmSync(dir, { recursive: true }); throw new Error(`No starter for "${pack}" yet. There is: ${names.join(', ')}. Add yours, no code needed.`); } fs.copyFileSync(path.join(root, pack + '.json'), path.join(dir, 'signals.json')); } fs.writeFileSync(path.join(dir, '.gitignore'), '*\n'); console.log(`Made ./${dir}. Next: put real messages in samples.txt, then edit profile.json, companies.json and signals.json.`); },
   voice() { const { examples, ...v } = learnVoice(samples()); console.log(v); },
   find: companies,
   score: companies,

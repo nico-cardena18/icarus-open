@@ -1,0 +1,37 @@
+[
+  {
+    "id": "new-sales-leader",
+    "any": [
+      "VP of Sales",
+      "Head of Sales",
+      "Chief Revenue Officer",
+      "Director of Sales Development"
+    ],
+    "none": [
+      "assistant"
+    ],
+    "weight": 3,
+    "why": "A new sales leader is about to change the tools and the plan."
+  },
+  {
+    "id": "first-reps",
+    "any": [
+      "founding account executive",
+      "first sales hire",
+      "founding sales"
+    ],
+    "weight": 3,
+    "why": "They are building a sales team from nothing."
+  },
+  {
+    "id": "crm-mess",
+    "any": [
+      "clean up our CRM",
+      "CRM hygiene",
+      "migrate to HubSpot",
+      "migrate to Salesforce"
+    ],
+    "weight": 2,
+    "why": "They wrote down that their customer data needs work."
+  }
+]

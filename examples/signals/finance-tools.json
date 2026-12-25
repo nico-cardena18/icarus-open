@@ -1,0 +1,32 @@
+[
+  {
+    "id": "first-finance-hire",
+    "any": [
+      "first finance hire",
+      "build the finance function",
+      "Head of Finance"
+    ],
+    "weight": 3,
+    "why": "Someone new is about to pick the finance tools."
+  },
+  {
+    "id": "spreadsheets",
+    "any": [
+      "in spreadsheets",
+      "manual reconciliation",
+      "month-end close"
+    ],
+    "weight": 2,
+    "why": "They describe finance work done by hand."
+  },
+  {
+    "id": "new-system",
+    "any": [
+      "NetSuite implementation",
+      "ERP implementation",
+      "migrate off QuickBooks"
+    ],
+    "weight": 3,
+    "why": "They are changing systems now."
+  }
+]

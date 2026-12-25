@@ -1,0 +1,15 @@
+{
+  "name": "icarus-open",
+  "owner": {
+    "name": "Nico Cardena",
+    "url": "https://github.com/nico-cardena18"
+  },
+  "plugins": [
+    {
+      "name": "icarus",
+      "description": "Find companies with a real reason to talk, draft in your own voice, and learn what gets replies. You send every message.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "icarus-open",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Outbound for salespeople who write their own messages: your voice, your signals, and an honest read on what gets replies.",
   "type": "module",
   "bin": {
@@ -10,8 +10,9 @@
     "bin",
     "src",
     "examples",
-    "skill",
-    "docs"
+    "skills",
+    "docs",
+    ".claude-plugin"
   ],
   "scripts": {
     "test": "node --test"
@@ -20,5 +21,17 @@
     "node": ">=20"
   },
   "license": "MIT",
-  "private": true
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nico-cardena18/icarus-open.git"
+  },
+  "keywords": [
+    "sales",
+    "cold-email",
+    "outbound",
+    "prospecting",
+    "sdr",
+    "cli",
+    "claude-code"
+  ]
 }

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "first-recruiter",
+    "any": [
+      "first recruiter",
+      "founding recruiter",
+      "build our recruiting"
+    ],
+    "weight": 3,
+    "why": "They are about to hire a lot and have nobody to do it."
+  },
+  {
+    "id": "fast-growth",
+    "any": [
+      "double the team",
+      "hiring across",
+      "rapid growth"
+    ],
+    "weight": 1,
+    "why": "They say the team is growing quickly."
+  },
+  {
+    "id": "new-people-leader",
+    "any": [
+      "Head of People",
+      "VP of People"
+    ],
+    "none": [
+      "assistant"
+    ],
+    "weight": 2,
+    "why": "A new people leader is about to choose vendors."
+  }
+]
