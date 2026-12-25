@@ -1,0 +1,10 @@
+{
+  "name": "Seed-stage software founders",
+  "industries": ["software", "tech"],
+  "regions": ["MN", "WI", "IL", "CA", "NY"],
+  "titles": ["ceo", "founder", "president"],
+  "exclude": ["fund", "real estate"],
+  "employeeMin": 2,
+  "employeeMax": 200,
+  "question": "Who does sales at {company} right now, you?"
+}

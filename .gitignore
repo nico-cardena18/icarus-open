@@ -1,0 +1,6 @@
+node_modules/
+.env*
+*.local.*
+leads*.csv
+scored*.csv
+do-not-contact*.csv
