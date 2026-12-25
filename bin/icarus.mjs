@@ -60,7 +60,7 @@ const cmds = {
   score: companies,
   async signals() {
     const st = s(); if (!a.includes('--offline')) { const { posts, failed } = await readBoards(J('companies.json')); st.write('posts.json', posts); for (const f of failed) console.log(`Skipped ${f.company}: ${f.why}`); } else if (fs.existsSync(path.join(dir, 'posts.sample.json'))) st.write('posts.json', J('posts.sample.json'));
-    const l = leads(); if (!l.length) return console.log('No matches. Try different words in signals.json.');
+    const l = leads(); if (!l.length) return console.log(process.argv.includes('--offline') ? 'No matches. The made-up companies only fit the default starter. Add real companies to companies.json, then run signals without --offline.' : 'No matches. Try different words in signals.json.');
     for (const x of l.slice(0, 20)) { console.log(`\n${x.company}  score ${x.score}`); for (const h of x.hits) console.log(`  ${h.why}\n    "${h.quote}"\n    ${h.url}`); }
   },
   prompt() { const l = leads().find(x => x.company.toLowerCase() === a.join(' ').toLowerCase()); if (!l) throw new Error('Run "signals" first, then use a company name from that list.'); console.log(draftPrompt({ profile: J('profile.json'), voice: learnVoice(samples()), lead: l })); },
