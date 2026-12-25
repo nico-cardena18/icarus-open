@@ -59,7 +59,7 @@ export function score(rows, icp) {
     return { ...r, score: res.score, fit: res.band, why: res.checks.map((c) => c.reason).join(' ') };
   }).sort((a, b) => b.score - a.score);
 }
-async function main() {
+export async function main() {
   const a = args(process.argv.slice(2)), cmd = a._[0];
   if (!cmd || a.help) return console.log(HELP);
   if (!a.icp || a.icp === true) throw new Error('Add --icp with the path to your ICP file. There is one in examples/icp.json.');

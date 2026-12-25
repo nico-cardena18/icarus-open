@@ -1,0 +1,5 @@
+[
+  { "id": "uses-rival", "any": ["OldDocs", "PaperVault"], "weight": 3, "why": "Their job post names a tool you replace." },
+  { "id": "docs-pain", "any": ["keep documentation current", "undocumented", "tribal knowledge"], "weight": 2, "why": "They wrote down the problem you fix." },
+  { "id": "new-leader", "any": ["Director of Service Delivery", "Service Manager"], "none": ["assistant"], "weight": 2, "why": "A new leader is about to look at the tools." }
+]

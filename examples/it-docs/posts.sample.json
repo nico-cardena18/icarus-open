@@ -1,0 +1,5 @@
+[
+  { "company": "Harbor IT (made up)", "title": "Director of Service Delivery", "text": "You will own our documentation in OldDocs and replace tribal knowledge with a process.", "url": "https://example.com/harbor", "date": "2026-12-16" },
+  { "company": "Northside Support (made up)", "title": "Systems Engineer", "text": "Keep documentation current for 40 clients.", "url": "https://example.com/northside", "date": "2026-12-20" },
+  { "company": "Quiet Cloud (made up)", "title": "Accountant", "text": "Close the books each month.", "url": "https://example.com/quiet", "date": "2026-12-20" }
+]

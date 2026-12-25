@@ -1,12 +1,24 @@
 {
   "name": "icarus-open",
-  "version": "0.1.0",
-  "description": "Find companies worth calling, see why, and get a one-line opener. Free public data, no AI key needed.",
+  "version": "0.2.0",
+  "description": "Outbound for salespeople who write their own messages: your voice, your signals, and an honest read on what gets replies.",
   "type": "module",
-  "bin": { "icarus": "src/cli.mjs" },
-  "files": ["src", "examples", "skill"],
-  "scripts": { "test": "node --test" },
-  "engines": { "node": ">=20" },
+  "bin": {
+    "icarus": "bin/icarus.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "skill",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "license": "MIT",
   "private": true
 }

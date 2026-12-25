@@ -4,3 +4,4 @@ node_modules/
 leads*.csv
 scored*.csv
 do-not-contact*.csv
+my-outbound/
